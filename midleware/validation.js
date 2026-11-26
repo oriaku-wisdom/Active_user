@@ -30,7 +30,7 @@ exports.login = Joi.object({
   password: Joi.string().required()
 });
 
-exports.forgotPassword= Joi.object({
+exports.forgotPassword = Joi.object({
   email: Joi.string().email().lowercase().trim().required()
 });
 
@@ -53,7 +53,6 @@ exports.resetPassword = Joi.object({
     })
 });
 
-
 exports.onboarding = Joi.object({
   phoneNumber: Joi.string()
     .pattern(new RegExp('^[0-9+]{10,15}$'))
@@ -63,7 +62,8 @@ exports.onboarding = Joi.object({
       'string.pattern.base': 'Phone number must be 10 to 15 digits'
     }),
   gender: Joi.string()
-    .valid('Male', 'Female', 'male', 'female', 'Other', 'other')
+    .lowercase()
+    .valid('male', 'female', 'other')
     .required(),
   dateOfBirth: Joi.date()
     .iso()
@@ -77,11 +77,12 @@ exports.onboarding = Joi.object({
 });
 
 exports.validate = (schema) => (req, res, next) => {
-  const { error } = schema.validate(req.body);
+  const { error, value } = schema.validate(req.body);
   if (error) {
     return res.status(400).json({
-      message: error.details.message,
+      message: error.details.message
     });
   }
+  req.body = value;
   next();
 };

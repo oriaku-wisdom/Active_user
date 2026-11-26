@@ -5,51 +5,52 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true
   },
-   lastName: {
+  lastName: {
     type: String,
     required: true
- 
-   }, 
-    email: {
+  },
+  email: {
     type: String,
     required: true,
     unique: true
   },
   gender: {
-     type: String, enum: ['male', 'female', 'null'], default: null 
-    },
-    password: {
+    type: String,
+    enum: ['male', 'female', 'other'],
+    default: null
+  },
+  password: {
     type: String,
     required: true
   },
- isEmailVerified: {
-   type: Boolean, default: false
-   },
- otp: { 
-  type: String, 
-  default: null
- },
-   isOnboarded: {
-     type: Boolean, 
-     default: false
-     },
-    phoneNumber: { 
-      type: String,
-       default: null
-     },
-    
-    dateOfBirth: {
-       type: Date,
-        default: null
-       },
-    profilePicture: {
-       type: String,
-        default: null 
-      },  
- otpExpires: {
-       type: Date, 
-       default: null
-       },
+  isEmailVerified: {
+    type: Boolean,
+    default: false
+  },
+  otp: {
+    type: String,
+    default: null
+  },
+  isOnboarded: {
+    type: Boolean,
+    default: false
+  },
+  phoneNumber: {
+    type: String,
+    default: null
+  },
+  dateOfBirth: {
+    type: Date,
+    default: null
+  },
+  profilePicture: {
+    type: String,
+    default: null
+  },
+  otpExpires: {
+    type: Date,
+    default: null
+  }
 }, {
   timestamps: true
 });
